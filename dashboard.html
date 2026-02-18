@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Car Price Predictor Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      text-align: center;
+      background: url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80") 
+                  no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Add a dark overlay for readability */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.65);
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      padding-top: 60px;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      text-shadow: 2px 2px 5px #000;
+    }
+
+    p {
+      font-size: 1.1em;
+      color: #eee;
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 15px;
+      display: inline-block;
+      margin-top: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+    }
+
+    form:hover {
+      transform: scale(1.02);
+    }
+
+    input, select {
+      margin: 10px;
+      padding: 12px;
+      width: 250px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    button {
+      background: linear-gradient(to right, #36d1dc, #5b86e5);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 12px 25px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+    }
+
+    table {
+      margin: 40px auto;
+      border-collapse: collapse;
+      width: 80%;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    th {
+      background: rgba(255,255,255,0.15);
+    }
+
+    a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="content">
+    <h1>🚗 Welcome {{ username }}!</h1>
+    <p>Total Predictions: <b>{{ total }}</b> | Last Prediction: <b>{{ last_pred }}</b></p>
+
+    <form method="POST" action="/predict">
+      <input type="number" name="year" placeholder="Car Year" required><br>
+      <input type="number" step="0.1" name="present_price" placeholder="Present Price (Lakh)" required><br>
+      <input type="number" name="kms_driven" placeholder="KMs Driven" required><br>
+      <select name="owner" required>
+        <option value="0">First Owner</option>
+        <option value="1">Second Owner</option>
+      </select><br>
+      <select name="fuel_type" required>
+        <option value="Petrol">Petrol</option>
+        <option value="Diesel">Diesel</option>
+      </select><br>
+      <button type="submit">Predict Price</button>
+    </form>
+
+    <h2 style="margin-top: 50px;">📜 Recent Predictions</h2>
+    <table>
+      <tr><th>Year</th><th>Fuel</th><th>KMs</th><th>Owner</th><th>Predicted (₹ Lakh)</th></tr>
+      {% for h in history %}
+        <tr>
+          <td>{{ h.year }}</td>
+          <td>{{ h.fuel }}</td>
+          <td>{{ h.kms }}</td>
+          <td>{{ h.owner }}</td>
+          <td>{{ h.predicted_price }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+
+    <p><a href="{{ url_for('logout') }}">Logout</a></p>
+  </div>
+</body>
+</html>

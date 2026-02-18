@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Car Price Predictor - Home</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1c92d2, #f2fcfe);
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding-top: 40px;
+    }
+    form {
+      background: rgba(255,255,255,0.9);
+      padding: 30px;
+      border-radius: 15px;
+      display: inline-block;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+    input, select {
+      margin: 10px;
+      padding: 12px;
+      width: 250px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+    button {
+      background: linear-gradient(to right, #36d1dc, #5b86e5);
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover { transform: scale(1.05); }
+    h1 { color: #333; }
+    a { color: #5b86e5; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>🚗 Welcome {{ username }}!</h1>
+  <h2>Car Price Prediction Form</h2>
+  <form method="POST" action="/predict">
+    <input type="number" name="year" placeholder="Year of Purchase" required><br>
+    <input type="number" name="present_price" placeholder="Present Price (in Lakh)" step="0.1" required><br>
+    <input type="number" name="kms_driven" placeholder="Kilometers Driven" required><br>
+    <select name="owner" required>
+      <option value="0">First Owner</option>
+      <option value="1">Second Owner</option>
+    </select><br>
+    <select name="fuel_type" required>
+      <option value="Petrol">Petrol</option>
+      <option value="Diesel">Diesel</option>
+    </select><br>
+    <button type="submit">Predict Price</button>
+  </form>
+  <br><br>
+  <a href="{{ url_for('logout') }}">Logout</a>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prediction Result</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #43cea2, #185a9d);
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding-top: 100px;
+    }
+    .result-box {
+      background: rgba(255,255,255,0.1);
+      padding: 40px;
+      border-radius: 15px;
+      display: inline-block;
+    }
+    a {
+      color: #fff;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="result-box">
+    <h1>{{ prediction_text }}</h1>
+    <p>{{ tip }}</p>
+    <p><i>Note: Model prediction is adjusted to avoid unrealistic or negative prices.</i></p>
+    <br>
+    <!-- ✅ FIXED LINK -->
+    <a href="{{ url_for('dashboard') }}">🔙 Predict Again</a>
+  </div>
+</body>
+</html>

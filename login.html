@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Car Price Predictor</title>
+  <style>
+    /* 🔹 Full background image */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url("https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1920&q=80") 
+                  no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: white;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 🔹 Overlay for contrast */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.65);
+      z-index: 0;
+    }
+
+    /* 🔹 Login box with glass effect */
+    .login-box {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      padding: 40px 60px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+      opacity: 1;
+    }
+
+    .login-box.hide {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 5px #000;
+    }
+
+    input {
+      width: 250px;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      text-align: center;
+    }
+
+    button {
+      background: linear-gradient(to right, #36d1dc, #5b86e5);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 12px 25px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 15px;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+    }
+
+    p {
+      margin-top: 20px;
+      color: #f1f1f1;
+    }
+
+    a {
+      color: #36d1dc;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* 🔹 Sliding animation for next page */
+    .slide-out {
+      animation: slideOut 0.7s forwards ease-in-out;
+    }
+
+    @keyframes slideOut {
+      from { transform: translateX(0); opacity: 1; }
+      to { transform: translateX(-100vw); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box" id="loginBox">
+    <h1>🔐 Login to Continue</h1>
+    <form method="POST" id="loginForm">
+      <input type="text" name="username" placeholder="Enter Username" required><br>
+      <input type="password" name="password" placeholder="Enter Password" required><br>
+      <button type="submit">Login</button>
+    </form>
+    <p>Don’t have an account? <a href="{{ url_for('signup') }}">Sign up here</a></p>
+  </div>
+
+  <script>
+    // 🔸 Add slide animation before redirect
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', (e) => {
+      const box = document.getElementById('loginBox');
+      box.classList.add('slide-out');
+    });
+  </script>
+</body>
+</html>
